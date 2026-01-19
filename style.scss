@@ -1,0 +1,385 @@
+// ============================
+// VARIABLES
+// ============================
+
+$primary-color: #667eea;
+$secondary-color: #764ba2;
+$text-color: #333;
+$text-light: #666;
+$bg-color: #fff;
+$bg-light: #f5f5f5;
+$border-color: #ddd;
+
+$font-size-base: 1rem;
+$font-size-lg: 1.5rem;
+$font-size-xl: 2rem;
+$font-size-2xl: 2.5rem;
+
+$spacing-sm: 0.5rem;
+$spacing-md: 1rem;
+$spacing-lg: 2rem;
+$spacing-xl: 3rem;
+
+$border-radius: 8px;
+$transition: all 0.3s ease;
+
+// ============================
+// RESET & GLOBALS
+// ============================
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: $font-size-base;
+  color: $text-color;
+  background-color: $bg-color;
+  line-height: 1.6;
+}
+
+// ============================
+// CONTAINER & LAYOUT
+// ============================
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 $spacing-lg;
+}
+
+// ============================
+// TYPOGRAPHY
+// ============================
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  margin-bottom: $spacing-md;
+}
+
+h1 {
+  font-size: $font-size-2xl;
+}
+
+h2 {
+  font-size: $font-size-xl;
+}
+
+h3 {
+  font-size: $font-size-lg;
+}
+
+p {
+  color: $text-light;
+  margin-bottom: $spacing-md;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: $transition;
+
+  &:hover {
+    color: $primary-color;
+  }
+}
+
+// ============================
+// BUTTONS
+// ============================
+
+.btn {
+  display: inline-block;
+  padding: $spacing-md $spacing-lg;
+  border: 2px solid $primary-color;
+  border-radius: $border-radius;
+  font-size: $font-size-base;
+  font-weight: 600;
+  cursor: pointer;
+  transition: $transition;
+  text-decoration: none;
+
+  &--primary {
+    background-color: $primary-color;
+    color: #fff;
+
+    &:hover {
+      background-color: $secondary-color;
+      border-color: $secondary-color;
+    }
+  }
+
+  &--secondary {
+    background-color: transparent;
+    color: $primary-color;
+
+    &:hover {
+      background-color: $primary-color;
+      color: #fff;
+    }
+  }
+
+  &--small {
+    padding: $spacing-sm $spacing-md;
+    font-size: 0.875rem;
+  }
+
+  &--large {
+    padding: $spacing-lg $spacing-xl;
+    font-size: 1.125rem;
+  }
+}
+
+// ============================
+// SECTIONS
+// ============================
+
+section {
+  padding: $spacing-xl 0;
+}
+
+.section-title {
+  text-align: center;
+  font-size: $font-size-xl;
+  margin-bottom: $spacing-xl;
+  color: $text-color;
+}
+
+// ============================
+// HERO SECTION
+// ============================
+
+.hero {
+  background: linear-gradient(135deg, $primary-color, $secondary-color);
+  color: #fff;
+  text-align: center;
+  padding: 100px 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &__title {
+    font-size: $font-size-2xl;
+    margin-bottom: $spacing-lg;
+    color: #fff;
+
+    .highlight {
+      color: #ffd700;
+    }
+  }
+
+  &__subtitle {
+    font-size: 1.25rem;
+    margin-bottom: $spacing-xl;
+    color: rgba(255, 255, 255, 0.9);
+  }
+}
+
+// ============================
+// ABOUT SECTION
+// ============================
+
+.about {
+  background-color: $bg-light;
+
+  &__content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $spacing-xl;
+    align-items: center;
+  }
+
+  &__image {
+    img {
+      width: 100%;
+      border-radius: $border-radius;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+  }
+
+  &__text {
+    p {
+      margin-bottom: $spacing-md;
+    }
+  }
+}
+
+// ============================
+// PROJECTS SECTION
+// ============================
+
+.projects {
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: $spacing-lg;
+  }
+}
+
+.project-card {
+  background-color: $bg-color;
+  border-radius: $border-radius;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  transition: $transition;
+
+  &:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+  }
+
+  &__image {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: $transition;
+    }
+  }
+
+  &:hover &__image img {
+    transform: scale(1.05);
+  }
+
+  &__content {
+    padding: $spacing-lg;
+  }
+
+  &__title {
+    margin-bottom: $spacing-md;
+  }
+
+  &__description {
+    margin-bottom: $spacing-lg;
+    font-size: 0.95rem;
+  }
+
+  &__links {
+    display: flex;
+    gap: $spacing-md;
+  }
+}
+
+// ============================
+// CONTACT SECTION
+// ============================
+
+.contact {
+  background-color: $bg-light;
+  text-align: center;
+
+  &__text {
+    font-size: 1.125rem;
+    margin-bottom: $spacing-lg;
+  }
+}
+
+// ============================
+// FOOTER
+// ============================
+
+.footer {
+  background-color: #222;
+  color: #fff;
+  padding: $spacing-xl 0;
+
+  &__content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $spacing-lg;
+  }
+
+  &__copyright {
+    text-align: center;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+  }
+}
+
+.social-links {
+  display: flex;
+  gap: $spacing-lg;
+
+  a {
+    color: #fff;
+    font-size: 1.5rem;
+
+    &:hover {
+      color: $primary-color;
+    }
+  }
+}
+
+.back-to-top {
+  color: #fff;
+  font-size: 1.5rem;
+
+  &:hover {
+    color: $primary-color;
+  }
+}
+
+// ============================
+// RESPONSIVE DESIGN
+// ============================
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 $spacing-md;
+  }
+
+  .hero {
+    &__title {
+      font-size: 1.75rem;
+    }
+
+    &__subtitle {
+      font-size: 1rem;
+    }
+  }
+
+  .about__content {
+    grid-template-columns: 1fr;
+  }
+
+  .footer__content {
+    flex-direction: column;
+    gap: $spacing-lg;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    padding: 50px 0;
+    min-height: auto;
+
+    &__title {
+      font-size: 1.5rem;
+    }
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+  }
+
+  .projects__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .social-links {
+    gap: $spacing-md;
+  }
+}
